@@ -1,5 +1,5 @@
 import asyncio
-from flask import Flask, request
+from flask import Flask, render_template, request
 from sqlalchemy.ext.asyncio import create_async_engine
 from dotenv import load_dotenv
 import os
@@ -22,7 +22,7 @@ asyncio.run(init_tables())
 
 @app.route("/")
 def main_page():
-    return "this is the main page"
+    return render_template("index.html")
 
 @app.route("/device", methods=["POST"])
 def add_device():
