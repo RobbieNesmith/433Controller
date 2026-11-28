@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ device.name }}'s commands{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block header %}{{ device.name }}{% endblock %}
+{% block content %}
+{% for command in device.commands %}
+    <div>
+        <h3>{{ command.name }}</h3>
+        <div>
+            <button type="button">Send</button>
+        </div>
+        <div>
+            <a href="/device/{{ device.id }}/command/{{ command.id }}">Edit</a>
+        </div>
+    </div>
+{% else %}
+    No commands added yet.
+{% endfor %}
+<div>
+    <a href="/device/{{ device.id }}/command/add">Add a Command</a>
+</div>
+<div>
+    <a href="/device">Back to Devices</a>
+</div>
+{% endblock %}

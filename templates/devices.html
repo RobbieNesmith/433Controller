@@ -6,8 +6,14 @@
 {% block header %}Choose a device{% endblock %}
 {% block content %}
 {% for device in devices %}
-  <div>{{ device.name }}</div>
+    <div>
+        <h3>{{ device.name }}</h3>
+        <div><a href="/device/{{ device.id }}">View</a></div>
+    </div>
 {% else %}
     No devices added yet.
 {% endfor %}
+<div>
+    <a href="/device/add">Add a New Device</a></div>
+</div>
 {% endblock %}

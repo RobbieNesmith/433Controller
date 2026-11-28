@@ -29,8 +29,20 @@ def list_devices():
 
         for device in session.scalars(statement):
             all_devices.append(device)
-    
+
     return render_template("devices.html", devices=all_devices)
+
+@app.route("/device/<int:device_id>", methods=["GET"])
+def device_details(device_id):
+
+    print(type(device_id))
+
+    with Session(engine) as session:
+        statement = select(Device).where(Device.id == device_id)
+
+        device = session.scalars(statement).one()
+
+    return render_template("device_detail.html", device=device)
 
 @app.route("/command", methods=["GET"])
 def show_command_form():

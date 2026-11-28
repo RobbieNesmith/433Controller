@@ -11,4 +11,4 @@ class Device(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(30))
-    commands: Mapped[List["Command"]] = relationship(back_populates="device", cascade="all, delete-orphan")
+    commands: Mapped[List["Command"]] = relationship(back_populates="device", cascade="all, delete-orphan", lazy="selectin")
