@@ -44,12 +44,12 @@ def device_details(device_id):
 
     return render_template("device_detail.html", device=device)
 
-@app.route("/command", methods=["GET"])
-def show_command_form():
-    return render_template("add_command.html")
+@app.route("/device/<int:device_id>/command/add", methods=["GET"])
+def show_command_form(device_id):
+    return render_template("add_command.html", device_id=device_id)
 
-@app.route("/command", methods=["POST"])
-def add_command():
+@app.route("/device/<int:device_id>/command/add", methods=["POST"])
+def add_command(device_id):
     command_name = request.form["command_name"]
     pulse_length = request.form["pulse_length"]
     short_length = request.form["short_length"]
@@ -66,14 +66,20 @@ def add_command():
             pulse_length=pulse_length_int,
             short_length=short_length_int,
             long_length=long_length_int,
-            command=command)
+            command=command,
+            device_id=device_id)
         session.add(new_command)
         session.commit()
 
     return redirect("/")
 
-@app.route("/command", methods=["PUT"])
-def edit_command():
+
+@app.route("/device/<int:device_id>/command/<int:command_id>", methods=["GET"])
+def edit_command_form(device_id, command_id):
+    pass
+
+@app.route("/device/<int:device_id>/command/<int:command_id>", methods=["PUT"])
+def edit_command(device_id, command_id):
     command_id = request.form["id"]
     pulse_length = request.form["pulse_length"]
     short_length = request.form["short_length"]
@@ -81,6 +87,6 @@ def edit_command():
     command = request.form["command"]
     pass
 
-@app.route("/send_command/<int:command_id>")
-def send_command(command: int):
+@app.route("/device/<int:device_id>/command/<int:command_id>/send")
+def send_command(device_id, command_id):
     pass
