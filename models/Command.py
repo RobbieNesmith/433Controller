@@ -1,5 +1,7 @@
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
+from sqlalchemy.orm import relationship
 from sqlalchemy import String
 
 from .Base import Base
@@ -13,3 +15,5 @@ class Command(Base):
     short_length: Mapped[int]
     long_length: Mapped[int]
     command: Mapped[str] = mapped_column(String(64))
+    device_id: Mapped[int] = mapped_column(ForeignKey("device.id"))
+    device: Mapped["Device"] = relationship(back_populates="commands")

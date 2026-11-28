@@ -7,6 +7,7 @@ import os
 
 from models.Base import Base
 from models.Command import Command
+from models.Device import Device
 
 load_dotenv()
 
