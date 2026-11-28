@@ -1,0 +1,15 @@
+from sqlalchemy.orm import Mapped
+from sqlalchemy.orm import mapped_column
+from sqlalchemy import String
+
+from .Base import Base
+
+class Device(Base):
+    __tablename__ = "device"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+    pulse_length: Mapped[int]
+    short_length: Mapped[int]
+    long_length: Mapped[int]
+    command: Mapped[str] = mapped_column(String(64))
