@@ -1,6 +1,7 @@
 import asyncio
-from flask import Flask, render_template, request
-from sqlalchemy.ext.asyncio import create_async_engine
+from flask import Flask, render_template, request, redirect
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 import os
 
@@ -9,20 +10,19 @@ from models.Device import Device
 
 load_dotenv()
 
-engine = create_async_engine(os.environ["connection_string"], echo=True)
+engine = create_engine(os.environ["connection_string"], echo=True)
 
 app = Flask(__name__)
 
-async def init_tables():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
-        await conn.run_sync(Base.metadata.create_all)
-
-asyncio.run(init_tables())
+Base.metadata.create_all(engine)
 
 @app.route("/")
 def main_page():
     return render_template("index.html")
+
+@app.route("/device", methods=["GET"])
+def show_device_form():
+    return render_template("add_device.html")
 
 @app.route("/device", methods=["POST"])
 def add_device():
@@ -35,12 +35,18 @@ def add_device():
     pulse_length_int = int(pulse_length)
     short_length_int = int(short_length)
     long_length_int = int(long_length)
-    command_arr = [a == "t" for a in command]
 
-    new_device = Device(device_name, pulse_length_int, short_length_int, long_length_int, command_arr)
+    with Session(engine) as session:
+        new_device = Device(
+            name=device_name,
+            pulse_length=pulse_length_int,
+            short_length=short_length_int,
+            long_length=long_length_int,
+            command=command)
+        session.add(new_device)
+        session.commit()
 
-    
-    pass
+    return redirect("/")
 
 @app.route("/device", methods=["PUT"])
 def edit_device():
