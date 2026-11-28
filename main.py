@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 import os
 
 from models.Base import Base
-from models.Device import Device
+from models.Command import Command
 
 load_dotenv()
 
@@ -20,13 +20,13 @@ Base.metadata.create_all(engine)
 def main_page():
     return render_template("index.html")
 
-@app.route("/device", methods=["GET"])
-def show_device_form():
-    return render_template("add_device.html")
+@app.route("/command", methods=["GET"])
+def show_command_form():
+    return render_template("add_command.html")
 
-@app.route("/device", methods=["POST"])
-def add_device():
-    device_name = request.form["device_name"]
+@app.route("/command", methods=["POST"])
+def add_command():
+    command_name = request.form["command_name"]
     pulse_length = request.form["pulse_length"]
     short_length = request.form["short_length"]
     long_length = request.form["long_length"]
@@ -37,26 +37,26 @@ def add_device():
     long_length_int = int(long_length)
 
     with Session(engine) as session:
-        new_device = Device(
-            name=device_name,
+        new_command = Command(
+            name=command_name,
             pulse_length=pulse_length_int,
             short_length=short_length_int,
             long_length=long_length_int,
             command=command)
-        session.add(new_device)
+        session.add(new_command)
         session.commit()
 
     return redirect("/")
 
-@app.route("/device", methods=["PUT"])
-def edit_device():
-    device_id = request.form["id"]
+@app.route("/command", methods=["PUT"])
+def edit_command():
+    command_id = request.form["id"]
     pulse_length = request.form["pulse_length"]
     short_length = request.form["short_length"]
     long_length = request.form["long_length"]
     command = request.form["command"]
     pass
 
-@app.route("/send_command/<int:device_id>")
-def send_command(device_id: int):
+@app.route("/send_command/<int:command_id>")
+def send_command(command: int):
     pass

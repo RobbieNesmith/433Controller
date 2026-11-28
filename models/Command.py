@@ -4,8 +4,8 @@ from sqlalchemy import String
 
 from .Base import Base
 
-class Device(Base):
-    __tablename__ = "device"
+class Command(Base):
+    __tablename__ = "command"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(30))

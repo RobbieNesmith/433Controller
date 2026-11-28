@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Add a Device{% endblock %}
+{% block title %}Add a Command{% endblock %}
 {% block head %}
     {{ super() }}
 {% endblock %}
 {% block header %}
-Add a device to control
+Add a command to send
 {% endblock %}
 {% block content %}
 <form method="POST"> 
     <div>
         <label>
-            Device Name:
-            <input name="device_name">
+            Command Name:
+            <input name="command_name">
         </label>
     </div>
     <fieldset>
@@ -36,11 +36,11 @@ Add a device to control
             </label>
         </div>
     </fieldset>
-    <p>This is what gets sent to the device when you issue this command. The command is comprised of "s" for a short pulse and "l" for a long pulse.</p>
+    <p>This is what gets sent when you issue this command. The command is comprised of "s" for a short pulse and "l" for a long pulse.</p>
     <label>
         Command String
         <input name="command" />
     </label>
-    <button>Add New Device</button>
+    <button>Add New Command</button>
 </form>
 {% endblock %}
