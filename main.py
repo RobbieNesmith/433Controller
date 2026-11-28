@@ -1,6 +1,6 @@
 import asyncio
 from flask import Flask, render_template, request, redirect
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, select, update
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 import os
@@ -34,8 +34,6 @@ def list_devices():
 
 @app.route("/device/<int:device_id>", methods=["GET"])
 def device_details(device_id):
-
-    print(type(device_id))
 
     with Session(engine) as session:
         statement = select(Device).where(Device.id == device_id)
@@ -76,16 +74,34 @@ def add_command(device_id):
 
 @app.route("/device/<int:device_id>/command/<int:command_id>", methods=["GET"])
 def edit_command_form(device_id, command_id):
-    pass
+    with Session(engine) as session:
+        statement = select(Command).where(Command.id == command_id and Command.device_id == device_id)
 
-@app.route("/device/<int:device_id>/command/<int:command_id>", methods=["PUT"])
+        command = session.scalars(statement).one()
+    return render_template("edit_command.html", device_id=device_id, command=command)
+
+@app.route("/device/<int:device_id>/command/<int:command_id>/update", methods=["POST"])
 def edit_command(device_id, command_id):
-    command_id = request.form["id"]
+    command_name = request.form["command_name"]
     pulse_length = request.form["pulse_length"]
     short_length = request.form["short_length"]
     long_length = request.form["long_length"]
-    command = request.form["command"]
-    pass
+    command_string = request.form["command"]
+    
+    with Session(engine) as session:
+        statement = (update(Command)
+            .where(Command.id == command_id and Command.device_id == device_id)
+            .values(
+                name=command_name,
+                pulse_length=int(pulse_length),
+                short_length=int(short_length),
+                long_length=int(long_length),
+                command=command_string))
+
+        session.execute(statement)
+        session.commit()
+    
+    return redirect("/")
 
 @app.route("/device/<int:device_id>/command/<int:command_id>/send")
 def send_command(device_id, command_id):
