@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Devices{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block header %}Choose a device{% endblock %}
+{% block content %}
+{% for device in devices %}
+  <div>{{ device.name }}</div>
+{% else %}
+    No devices added yet.
+{% endfor %}
+{% endblock %}

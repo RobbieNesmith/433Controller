@@ -1,6 +1,6 @@
 import asyncio
 from flask import Flask, render_template, request, redirect
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 import os
@@ -20,6 +20,17 @@ Base.metadata.create_all(engine)
 @app.route("/")
 def main_page():
     return render_template("index.html")
+
+@app.route("/device", methods=["GET"])
+def list_devices():
+    all_devices = []
+    with Session(engine) as session:
+        statement = select(Device)
+
+        for device in session.scalars(statement):
+            all_devices.append(device)
+    
+    return render_template("devices.html", devices=all_devices)
 
 @app.route("/command", methods=["GET"])
 def show_command_form():
