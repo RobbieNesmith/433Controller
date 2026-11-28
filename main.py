@@ -69,7 +69,7 @@ def add_command(device_id):
         session.add(new_command)
         session.commit()
 
-    return redirect("/")
+    return redirect(f"/device/{device_id}")
 
 
 @app.route("/device/<int:device_id>/command/<int:command_id>", methods=["GET"])
@@ -101,7 +101,7 @@ def edit_command(device_id, command_id):
         session.execute(statement)
         session.commit()
     
-    return redirect("/")
+    return redirect(f"/device/{device_id}")
 
 @app.route("/device/<int:device_id>/command/<int:command_id>/send")
 def send_command(device_id, command_id):
