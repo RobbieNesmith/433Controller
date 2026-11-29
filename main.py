@@ -4,6 +4,7 @@ from sqlalchemy import create_engine, select, update
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 import os
+import serial
 
 from models.Base import Base
 from models.Command import Command
@@ -105,4 +106,17 @@ def edit_command(device_id, command_id):
 
 @app.route("/device/<int:device_id>/command/<int:command_id>/send")
 def send_command(device_id, command_id):
-    pass
+    with Session(engine) as session:
+        statement = select(Command).where(Command.id == command_id and Command.device_id == device_id)
+
+        command = session.scalars(statement).one()
+
+    with serial.Serial(os.environ["port"]) as s:
+        s.write("P")
+        s.write(command.pulse_length)
+        s.write("S")
+        s.write(command.short_length)
+        s.write("L")
+        s.write(command.long_length)
+        s.write("C")
+        s.write(command.command)
