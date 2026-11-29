@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 import os
 import serial
+import time
 
 from models.Base import Base
 from models.Command import Command
@@ -13,6 +14,8 @@ from models.Device import Device
 load_dotenv()
 
 engine = create_engine(os.environ["connection_string"], echo=True)
+
+arduino_serial = serial.Serial(os.environ["port"])
 
 app = Flask(__name__)
 
@@ -111,12 +114,11 @@ def send_command(device_id, command_id):
 
         command = session.scalars(statement).one()
 
-    with serial.Serial(os.environ["port"]) as s:
-        s.write("P")
-        s.write(command.pulse_length)
-        s.write("S")
-        s.write(command.short_length)
-        s.write("L")
-        s.write(command.long_length)
-        s.write("C")
-        s.write(command.command)
+    cmd = f"P{command.pulse_length}S{command.short_length}L{command.long_length}C{len(command.command)}{command.command}\n"
+
+    print("sending command")
+    print(cmd)
+
+    arduino_serial.write(cmd.encode("utf-8"))
+
+    return "command sent"

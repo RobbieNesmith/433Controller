@@ -9,9 +9,7 @@
     <div>
         <h3>{{ command.name }}</h3>
         <div>
-            <form onSubmit="sendCommand(event)">
-                <button type="button">Send</button>
-            </form>
+            <button onclick="sendCommand({{ command.device_id }}, {{ command.id }})" type="button">Send</button>
         </div>
         <div>
             <a href="/device/{{ device.id }}/command/{{ command.id }}">Edit</a>
@@ -27,8 +25,8 @@
     <a href="/device">Back to Devices</a>
 </div>
 <script>
-    async function sendCommand(evt) {
-        await fetch("/device/{{ device_id }}/command/{{ command_id }}/send");
+    async function sendCommand(device_id, command_id) {
+        await fetch(`/device/${device_id}/command/${command_id}/send`);
         evt.preventDefault()
     }
 </script>
