@@ -36,6 +36,25 @@ def list_devices():
 
     return render_template("devices.html", devices=all_devices)
 
+@app.route("/device/add", methods=["GET"])
+def show_device_form():
+    return render_template("add_device.html")
+
+
+@app.route("/device/add", methods=["POST"])
+def add_device():
+    device_name = request.form["device_name"]
+
+    with Session(engine) as session:
+        new_device = Device(
+            name = device_name
+        )
+        session.add(new_device)
+        session.commit()
+
+    return redirect("/device")
+
+
 @app.route("/device/<int:device_id>", methods=["GET"])
 def device_details(device_id):
 

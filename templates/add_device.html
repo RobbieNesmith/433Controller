@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Add a Device{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block header %}
+Add a Device
+{% endblock %}
+{% block content %}
+<form method="POST">
+    <div>
+        <label>
+            Device Name:
+            <input name="device_name" />
+        </label>
+    </div>
+    <button>Add</button>
+</form>
+{% endblock %}
