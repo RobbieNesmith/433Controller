@@ -1,6 +1,6 @@
 import asyncio
 from flask import Flask, render_template, request, redirect
-from sqlalchemy import create_engine, select, update
+from sqlalchemy import create_engine, select, update, delete
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 import os
@@ -54,7 +54,6 @@ def add_device():
 
     return redirect("/device")
 
-
 @app.route("/device/<int:device_id>", methods=["GET"])
 def device_details(device_id):
 
@@ -94,7 +93,6 @@ def add_command(device_id):
 
     return redirect(f"/device/{device_id}")
 
-
 @app.route("/device/<int:device_id>/command/<int:command_id>", methods=["GET"])
 def edit_command_form(device_id, command_id):
     with Session(engine) as session:
@@ -121,6 +119,27 @@ def edit_command(device_id, command_id):
                 long_length=int(long_length),
                 command=command_string))
 
+        session.execute(statement)
+        session.commit()
+    
+    return redirect(f"/device/{device_id}")
+
+@app.route("/device/<int:device_id>/command/<int:command_id>/delete", methods=["GET"])
+def delete_command_form(device_id, command_id):
+    with Session(engine) as session:
+        statement = (select(Command)
+            .join(Command.device)
+            .where(Command.id == command_id and Command.device_id == device_id))
+
+        command = session.scalars(statement).one()
+    
+    return render_template("delete_command.html", command=command)
+
+@app.route("/device/<int:device_id>/command/<int:command_id>/delete", methods=["POST"])
+def delete_command(device_id, command_id):
+    with Session(engine) as session:
+        statement = (delete(Command)
+            .where(Command.id == command_id and Command.device_id == device_id))
         session.execute(statement)
         session.commit()
     

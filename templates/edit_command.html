@@ -37,10 +37,15 @@ Edit {{ command.name }}
         </div>
     </fieldset>
     <p>This is what gets sent when you issue this command. The command is comprised of "s" for a short pulse and "l" for a long pulse.</p>
-    <label>
-        Command String
-        <input name="command" value="{{ command.command }}"/>
-    </label>
+    <div>
+        <label>
+            Command String
+            <input name="command" value="{{ command.command }}"/>
+        </label>
+    </div>
     <button>Save Changes</button>
 </form>
+<div>
+    <a href="{{ command.id }}/delete">delete this command</a>
+</div>
 {% endblock %}
