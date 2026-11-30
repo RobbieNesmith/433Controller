@@ -1,9 +1,14 @@
 * {
     box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
 }
 
 body {
     background-color: #f0f0f0;
+}
+
+h1 {
+    font-family: "Fjalla One", sans-serif;
 }
 
 .device, .command {
@@ -14,6 +19,7 @@ body {
 }
 
 .device h3, .command h3 {
+    font-family: "Fjalla One", sans-serif;
     margin: 0;
     padding: 0.25rem;
     padding-left: 1rem;
@@ -44,6 +50,7 @@ button, .linkButton {
     padding: 0.5rem;
     box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.25);
     transition: transform 0.1s, box-shadow 0.1s;
+    font-size: 16px;
 }
 
 button:hover, .linkButton:hover {
@@ -66,4 +73,8 @@ button:active, .linkButton:active {
 
 .additionalLinks div:last-child {
     margin-bottom: 0;
+}
+
+.fullWidth {
+    width: 100%;
 }

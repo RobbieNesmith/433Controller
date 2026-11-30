@@ -9,10 +9,10 @@
     <div class="command">
         <h3>{{ command.name }}</h3>
         <div>
-            <button onclick="sendCommand({{ command.device_id }}, {{ command.id }})" type="button">Send</button>
+            <button class="fullWidth" onclick="sendCommand({{ command.device_id }}, {{ command.id }})" type="button">Send</button>
         </div>
         <div>
-            <a class="linkButton" href="/device/{{ device.id }}/command/{{ command.id }}">Edit</a>
+            <a class="linkButton fullWidth" href="/device/{{ device.id }}/command/{{ command.id }}">Edit</a>
         </div>
     </div>
 {% else %}
@@ -24,10 +24,10 @@
 {% endfor %}
 <div class="additionalLinks">
     <div>
-        <a class="linkButton" href="/device/{{ device.id }}/command/add">Add a Command</a>
+        <a class="linkButton fullWidth" href="/device/{{ device.id }}/command/add">Add a Command</a>
     </div>
     <div>
-        <a class="linkButton" href="/device">Back to Devices</a>
+        <a class="linkButton fullWidth" href="/device">Back to Devices</a>
     </div>
 </div>
 <script>
