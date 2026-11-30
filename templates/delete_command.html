@@ -7,9 +7,15 @@
 Delete {{ command.name }} from {{ command.device.name }}
 {% endblock %}
 {% block content %}
-Are you sure you want to delete this command?
-<form method="POST">
-    <button>Delete</button>
-</form>
-<a href="/device/{{ command.device_id }}/command/{{ command.id }}">Back</a>
+<p>Are you sure you want to delete this command?</p>
+<div class="additionalLinks">
+    <div>
+        <form method="POST">
+            <button>Delete</button>
+        </form>
+    </div>
+    <div>
+        <a class="linkButton" href="/device/{{ command.device_id }}/command/{{ command.id }}">Back</a>
+    </div>
+</div>
 {% endblock %}

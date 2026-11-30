@@ -6,23 +6,29 @@
 {% block header %}{{ device.name }}{% endblock %}
 {% block content %}
 {% for command in device.commands %}
-    <div>
+    <div class="command">
         <h3>{{ command.name }}</h3>
         <div>
             <button onclick="sendCommand({{ command.device_id }}, {{ command.id }})" type="button">Send</button>
         </div>
         <div>
-            <a href="/device/{{ device.id }}/command/{{ command.id }}">Edit</a>
+            <a class="linkButton" href="/device/{{ device.id }}/command/{{ command.id }}">Edit</a>
         </div>
     </div>
 {% else %}
-    No commands added yet.
+    <div class="command">
+        <div>
+            No commands added yet.
+        </div>
+    </div>
 {% endfor %}
-<div>
-    <a href="/device/{{ device.id }}/command/add">Add a Command</a>
-</div>
-<div>
-    <a href="/device">Back to Devices</a>
+<div class="additionalLinks">
+    <div>
+        <a class="linkButton" href="/device/{{ device.id }}/command/add">Add a Command</a>
+    </div>
+    <div>
+        <a class="linkButton" href="/device">Back to Devices</a>
+    </div>
 </div>
 <script>
     async function sendCommand(device_id, command_id) {

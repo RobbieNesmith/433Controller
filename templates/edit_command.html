@@ -45,7 +45,12 @@ Edit {{ command.name }}
     </div>
     <button>Save Changes</button>
 </form>
-<div>
-    <a href="{{ command.id }}/delete">delete this command</a>
+<div class="additionalLinks">
+    <div>
+        <a class="linkButton" href="{{ command.id }}/delete">Delete This Command</a>
+    </div>
+    <div>
+        <a class="linkButton" href="/device/{{ command.device_id }}">Back</a>
+    </div>
 </div>
 {% endblock %}
