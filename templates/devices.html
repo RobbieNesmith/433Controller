@@ -9,9 +9,12 @@
     <div class="device">
         <h3>{{ device.name }}</h3>
         <div><a class="linkButton" href="/device/{{ device.id }}">View</a></div>
+        <div><a class="linkButton" href="/device/{{ device.id }}/edit">Edit</a></div>
     </div>
 {% else %}
-    No devices added yet.
+    <div class="device">
+        No devices added yet.
+    </div>
 {% endfor %}
 <div class="additionalLinks">
     <div>

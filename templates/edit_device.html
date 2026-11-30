@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ device.name }}{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block header %}
+Edit {{ device.name }}
+{% endblock %}
+{% block content %}
+<form method="POST"> 
+    <div>
+        <label>
+            Device Name:
+            <input name="device_name" value="{{ device.name }}">
+        </label>
+    </div>
+    <button>Save Changes</button>
+</form>
+<div class="additionalLinks">
+    <div>
+        <a class="linkButton" href="delete">Delete This Device</a>
+    </div>
+    <div>
+        <a class="linkButton" href="/device">Back</a>
+    </div>
+</div>
+{% endblock %}

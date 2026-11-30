@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ device.name }}{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block header %}
+Delete {{ device.name }}
+{% endblock %}
+{% block content %}
+<p>Are you sure you want to delete this device?</p>
+<div class="additionalLinks">
+    <div>
+        <form method="POST">
+            <button>Delete</button>
+        </form>
+    </div>
+    <div>
+        <a class="linkButton" href="/device/{{ device.id }}">Back</a>
+    </div>
+</div>
+{% endblock %}

@@ -64,6 +64,40 @@ def device_details(device_id):
 
     return render_template("device_detail.html", device=device)
 
+@app.route("/device/<int:device_id>/edit", methods=["GET"])
+def edit_device_form(device_id):
+    with Session(engine) as session:
+        statement = select(Device).where(Device.id == device_id)
+
+        device = session.scalars(statement).one()
+
+    return render_template("edit_device.html", device=device)
+
+@app.route("/device/<int:device_id>/edit", methods=["POST"])
+def edit_device(device_id):
+    device_name = request.form["device_name"]
+    with Session(engine) as session:
+        statement = update(Device).where(Device.id == device_id).values(name=device_name)
+        session.execute(statement)
+        session.commit()
+    return redirect(f"/device/{device_id}")
+
+@app.route("/device/<int:device_id>/delete", methods=["GET"])
+def delete_device_form(device_id):
+    with Session(engine) as session:
+        statement = select(Device).where(Device.id == device_id)
+
+        device = session.scalars(statement).one()
+    return render_template("delete_device.html", device=device)
+
+@app.route("/device/<int:device_id>/delete", methods=["POST"])
+def delete_device(device_id):
+    with Session(engine) as session:
+        statement = delete(Device).where(Device.id == device_id)
+        session.execute(statement)
+        session.commit()
+    return redirect("/device")
+
 @app.route("/device/<int:device_id>/command/add", methods=["GET"])
 def show_command_form(device_id):
     return render_template("add_command.html", device_id=device_id)
