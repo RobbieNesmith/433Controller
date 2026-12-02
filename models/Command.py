@@ -5,6 +5,8 @@ from sqlalchemy.orm import relationship
 from sqlalchemy import String
 
 from .Base import Base
+from .Device import Device
+
 
 class Command(Base):
     __tablename__ = "command"
@@ -16,4 +18,6 @@ class Command(Base):
     long_length: Mapped[int]
     command: Mapped[str] = mapped_column(String(64))
     device_id: Mapped[int] = mapped_column(ForeignKey("device.id"))
-    device: Mapped["Device"] = relationship(back_populates="commands", lazy="selectin")
+    device: Mapped["Device"] = relationship(
+        back_populates="commands",
+        lazy="selectin")
