@@ -3,9 +3,11 @@ from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
 from sqlalchemy.orm import relationship
 from sqlalchemy import String
+from typing import TYPE_CHECKING
 
 from .Base import Base
-from .Device import Device
+if TYPE_CHECKING:
+    from .Device import Device
 
 
 class Command(Base):
