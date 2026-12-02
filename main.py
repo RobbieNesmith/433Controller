@@ -22,7 +22,7 @@ Base.metadata.create_all(engine)
 
 @app.route("/")
 def main_page():
-    return render_template("index.html")
+    return redirect("/device")
 
 
 @app.route("/device", methods=["GET"])
